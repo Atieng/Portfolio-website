@@ -18,7 +18,7 @@ export const projects: Project[] = [
     summary:
       "A machine learning project that predicts goals at the 2026 World Cup, built around feature engineering and careful model evaluation.",
     year: "TODO: Year",
-    role: "Entry in the Zindi FIFA World Cup 2026 prediction challenge",
+    role: "Solo entry in the Zindi FIFA World Cup 2026 prediction challenge",
     status: "TODO: Completed / In progress",
     cover: {
       alt: "TODO: Describe the screenshot, e.g. a chart of predicted goals per team",
