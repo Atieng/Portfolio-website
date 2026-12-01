@@ -18,7 +18,7 @@ export const projects: Project[] = [
     summary:
       "A machine learning project that predicts goals at the 2026 World Cup, built around feature engineering and careful model evaluation.",
     year: "TODO: Year",
-    role: "TODO: Solo or team? What was your part?",
+    role: "Entry in the Zindi FIFA World Cup 2026 prediction challenge",
     status: "TODO: Completed / In progress",
     cover: {
       alt: "TODO: Describe the screenshot, e.g. a chart of predicted goals per team",
@@ -38,7 +38,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Why I built it",
-        body: ["TODO: What got you interested in this question?"],
+        body: ["I built this as my entry to the Zindi FIFA World Cup 2026 prediction challenge. The challenge asked for forecasts of every team’s goals and the stage it would reach, and I wanted to see how a careful, leak-free model would do when it was scored against the real tournament."],
       },
       {
         heading: "The data",
