@@ -73,48 +73,89 @@ export const projects: Project[] = [
     title: "AI and Data Science Salary Prediction",
     category: "data",
     summary:
-      "Predicting salaries for AI and data science roles, worked through the CRISP-DM process from business question to model comparison.",
+      "A model that estimates the salary of an AI or Data Science role from measurable job characteristics, taken through all six CRISP-DM phases to an interactive Streamlit dashboard.",
     year: "TODO: Year",
     role: "TODO: Solo or team? What was your part?",
-    status: "TODO: Completed / In progress",
+    status: "Completed, with a Streamlit dashboard",
     cover: {
-      alt: "TODO: Describe the screenshot",
-      caption: "Add a chart comparing your models",
+      alt: "TODO: Describe the screenshot, e.g. the Streamlit prediction dashboard",
+      caption: "Add a dashboard screenshot here",
     },
-    tech: ["TODO: Tools you used"],
-    links: [{ label: "GitHub repository", href: "" }],
+    tech: ["Python", "pandas", "NumPy", "scikit-learn", "matplotlib", "seaborn", "Streamlit", "joblib"],
+    links: [
+      { label: "GitHub repository", href: "https://github.com/Atieng/Global-AI-Job-Market-Intelligence-Report" },
+      { label: "Live demo", href: "" },
+    ],
     sections: [
       {
         heading: "Overview",
         body: [
-          "A salary prediction project for AI and data science jobs. I followed CRISP-DM from start to finish and compared several regression models to see which predicted salaries best.",
+          "The tuned Gradient Boosting model reached R² 0.764 on held-out data, against a success goal of 0.70 that I set before touching the data. The average error is about $20,000, so a predicted $100,000 should be read as roughly $80,000 to $120,000. Always guessing the average salary gives errors of around $60,000, so the model roughly halves that.",
+        ],
+        list: [
+          "Test R² 0.764, MAE $20,035, RMSE $29,350",
+          "5-fold cross-validation R² 0.765 (std 0.010), which matches the test score, so the model is not overfitting",
+          "Best used as a benchmark range for salary conversations, not an exact quote",
         ],
       },
       {
-        heading: "Business understanding",
-        body: ["TODO: The question you were answering, and who would find the answer useful."],
+        heading: "The question",
+        body: [
+          "What should this role pay? I wanted to give job seekers, HR teams, recruiters and universities a data-backed answer based on experience level, required skills, remote status, company size and industry, rather than guesswork or outdated salary surveys.",
+        ],
       },
       {
-        heading: "Data understanding",
-        body: ["TODO: The dataset, its source, size, and what you found when you first explored it."],
-        images: [{ alt: "TODO: Exploratory chart", caption: "Add an exploratory chart, e.g. salary by job title or experience" }],
+        heading: "The data",
+        body: [
+          "The Global AI Job Market and Salary Trends 2025 dataset from Kaggle: 15,000 AI and Data Science job postings with salary, experience level, skills, location, company size and remote ratio.",
+        ],
+        images: [{ alt: "TODO: Exploratory chart", caption: "Add an exploratory chart, e.g. salary by experience level" }],
       },
       {
-        heading: "Data preparation",
-        body: ["TODO: Cleaning, encoding and feature choices."],
+        heading: "Preparing the data",
+        body: [
+          "I cleaned the data and engineered skill flags, a seniority score, remote and hybrid indicators, and a hiring window.",
+        ],
       },
       {
-        heading: "Modelling",
-        body: ["TODO: The regression models you compared."],
-        list: ["TODO: Model 1", "TODO: Model 2", "TODO: Model 3"],
+        heading: "Models",
+        body: [
+          "I compared five regression algorithms on default settings, cross-validated the best performers, then tuned Gradient Boosting and Random Forest with RandomizedSearchCV.",
+        ],
+        list: [
+          "Gradient Boosting: R² 0.761, MAE $20,310",
+          "Random Forest: R² 0.746, MAE $20,649",
+          "Ridge Regression: R² 0.746, MAE $21,113",
+          "Extra Trees: R² 0.673, MAE $23,035",
+          "Decision Tree: R² 0.530, MAE $27,602",
+        ],
       },
       {
-        heading: "Evaluation",
-        body: ["TODO: The metrics you used and how each model performed. Only include numbers you measured."],
+        heading: "Catching a data leakage bug",
+        body: [
+          "My first version scored R² around 0.87. During evaluation I found that a feature, salary_category, had been built directly from the salary using quartile binning, so the model was partly reading the answer. I removed it and retrained, and the score fell to a genuine 0.76. The numbers on this page come from the corrected model.",
+        ],
       },
       {
-        heading: "What I learned",
-        body: ["TODO: What surprised you, and what you'd improve."],
+        heading: "What drives salary",
+        body: [
+          "Experience level and years of experience dominate the feature importances, followed by the seniority feature, employee country of residence and company size.",
+        ],
+      },
+      {
+        heading: "The dashboard",
+        body: [
+          "I saved the final pipeline with joblib and built a Streamlit dashboard that gives live salary predictions.",
+        ],
+        images: [{ alt: "TODO: Describe the dashboard screenshot", caption: "Add a dashboard screenshot" }],
+      },
+      {
+        heading: "Limitations and what I learned",
+        list: [
+          "The dataset looks synthetic or heavily simplified. Relationships are unusually clean, for example a 0.93 correlation between years of experience and experience level, so performance on real postings would likely be lower.",
+          "Performance plateaus around R² 0.76. A plain Ridge baseline (0.746) gets almost as far as the tuned ensemble (0.764), which suggests the remaining variance is noise rather than something a more complex model could capture.",
+          "The data is a single snapshot, so it cannot show longer-term market shifts.",
+        ],
       },
     ],
   },
