@@ -7,6 +7,9 @@ import type { TimelineItem } from "@/lib/types";
 
 export const site = {
   name: "Ivy Atieng",
+
+  /** Year you started learning or building. Years on the hero count from this. */
+  stats: { since: 2024 },
   url: "https://portfolio-website.vercel.app", // TODO: change to your real Vercel address once it's live
 
   email: "atiengivylisa@gmail.com",
