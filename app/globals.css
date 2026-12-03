@@ -94,3 +94,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cursor ring */
+.cursor-glow{position:fixed;top:0;left:0;width:2.2rem;height:2.2rem;border:1.5px solid rgba(110,231,183,.7);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:width .2s,height .2s,background .2s,opacity .2s}
+.cursor-glow.is-link{width:3.4rem;height:3.4rem;background:rgba(110,231,183,.12)}
+
+/* Smooth scrolling, unless the visitor prefers less motion */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
