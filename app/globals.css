@@ -101,3 +101,20 @@
 
 /* Smooth scrolling, unless the visitor prefers less motion */
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Intro animation */
+.intro{position:fixed;inset:0;z-index:9990;background:#070a0c;display:grid;place-items:center;transition:opacity .7s ease}
+.intro.leaving{opacity:0;pointer-events:none}
+.intro-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(1) contrast(1.05) brightness(.55);transition:opacity .5s ease}
+.intro-img.on{opacity:1}
+.intro-text{position:relative;text-align:center;padding:0 1.25rem}
+.intro-note{font-family:var(--font-mono,ui-monospace),monospace;color:#94a0ad;margin:0 0 .6rem;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem}
+.intro-word{font-family:var(--font-mono,ui-monospace),monospace;font-size:clamp(2.2rem,8vw,5rem);font-weight:600;margin:0;animation:introIn .5s ease both}
+.intro-word span{font-size:.35em;color:#e7ebf0;font-weight:400}
+.intro-dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.4rem}
+.intro-dots i{width:2rem;height:3px;background:#2a323b;transition:background .3s}
+.intro-dots i.on{background:#e7ebf0}
+.intro-skip{position:absolute;right:1.25rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));background:transparent;color:#e7ebf0;border:1px solid #4b5560;padding:.45rem .9rem;font-family:inherit;cursor:pointer}
+.intro-skip:hover{border-color:#e7ebf0}
+.intro-skip:focus-visible{outline:2px solid #6ee7b7;outline-offset:2px}
+@keyframes introIn{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
