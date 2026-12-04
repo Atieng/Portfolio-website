@@ -19,8 +19,8 @@ export default function HeroStats() {
     <dl className="hero-stats">
       {stats.map((s) => (
         <div key={s.label}>
-          <dd>{s.value}</dd>
           <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
         </div>
       ))}
     </dl>

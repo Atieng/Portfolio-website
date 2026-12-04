@@ -127,3 +127,4 @@
 .hero-stats dt{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 .avail-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;padding:.7rem 0}
 .avail-dot{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#6ee7b7;margin-right:.4rem}
+.hero-stats div{display:flex;flex-direction:column-reverse}
