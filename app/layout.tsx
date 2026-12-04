@@ -1,3 +1,4 @@
+import IntroSplash from "@/components/IntroSplash";
 import CursorGlow from "@/components/CursorGlow";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <IntroSplash />
         <CursorGlow />
         <a
           href="#content"
