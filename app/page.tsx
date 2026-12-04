@@ -11,10 +11,13 @@ import CategoryTag from "@/components/CategoryTag";
 import TechList from "@/components/TechList";
 import { Text } from "@/components/Todo";
 import { isTodo } from "@/lib/todo";
+import HeroStats from "@/components/HeroStats";
+import AvailabilityBar from "@/components/AvailabilityBar";
 
 export default function Home() {
   return (
     <>
+      <AvailabilityBar />
       <Hero />
       <section aria-label="Overview" className="bento mt-6">
         <Featured />
@@ -71,6 +74,8 @@ function Hero() {
             Currently: <Text>{site.hero.currently}</Text>
           </span>
         </p>
+
+        <HeroStats />
 
         <h1
           className="font-display font-extrabold leading-[0.88] tracking-[-0.035em] [font-stretch:82%]"
