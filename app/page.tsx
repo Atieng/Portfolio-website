@@ -133,34 +133,17 @@ function Hero() {
 }
 
 function Portrait() {
-  // Three offset colour panels sit behind the photo: one per area of work.
   return (
-    <div className="relative mr-3 max-w-[260px] sm:max-w-[340px] lg:ml-auto lg:max-w-[380px]">
-      <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] bg-pink/80" aria-hidden />
-      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-[1.75rem] bg-mint/80" aria-hidden />
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-lavender">
-        {site.photo ? (
-          <div className="relative aspect-[4/5]">
-            <Image src={site.photo.src} alt={site.photo.alt} fill priority sizes="420px" className="object-cover" />
-          </div>
-        ) : (
-          <div
-            role="img"
-            aria-label="Placeholder for a photo"
-            className="grid aspect-[4/5] place-items-center bg-[#1d1b26] text-center"
-          >
-            <div className="px-8">
-              <p className="font-display text-7xl font-extrabold text-lavender/80">
-                {site.name
-                  .split(" ")
-                  .map((p) => p[0])
-                  .join("")}
-              </p>
-              <p className="mt-3 text-sm text-dim">Add your photo in data/site.ts</p>
-            </div>
-          </div>
-        )}
-      </div>
+    <div className="relative mx-auto max-w-[280px] sm:max-w-[360px] lg:ml-auto lg:max-w-[420px]">
+      <Image
+        src="/me.png"
+        alt="Ivy Atieng"
+        width={900}
+        height={875}
+        priority
+        sizes="(min-width: 1024px) 420px, 360px"
+        className="h-auto w-full"
+      />
     </div>
   );
 }
