@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "@/components/SocialLinks";
 import { site } from "@/data/site";
 import { categories } from "@/lib/categories";
 import type { Category } from "@/lib/types";
@@ -23,9 +24,7 @@ export default function HeroStrip() {
       <p className="max-w-[44ch] text-dim lg:col-span-4">{site.hero.lead}</p>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:col-span-4 lg:justify-end">
-        <a href={site.github} className="text-dim transition-colors hover:text-text">GitHub</a>
-        <a href={site.linkedin} className="text-dim transition-colors hover:text-text">LinkedIn</a>
-        <a href={`mailto:${site.email}`} className="text-dim transition-colors hover:text-text">Email</a>
+        <SocialLinks />
         {site.resume ? (
           <a href={site.resume} className="rounded-full bg-lavender px-4 py-2 font-medium text-ink transition-transform hover:-translate-y-0.5">
             My Resume
