@@ -27,11 +27,11 @@ export default function HeroStrip() {
         <a href={site.linkedin} className="text-dim transition-colors hover:text-text">LinkedIn</a>
         <a href={`mailto:${site.email}`} className="text-dim transition-colors hover:text-text">Email</a>
         {site.resume ? (
-          <a href={site.resume} className="rounded-full bg-mint px-4 py-2 font-medium text-ink transition-transform hover:-translate-y-0.5">
+          <a href={site.resume} className="rounded-full bg-lavender px-4 py-2 font-medium text-ink transition-transform hover:-translate-y-0.5">
             My Resume
           </a>
         ) : (
-          <Link href="/about" className="rounded-full bg-mint px-4 py-2 font-medium text-ink">
+          <Link href="/about" className="rounded-full bg-lavender px-4 py-2 font-medium text-ink">
             About me
           </Link>
         )}
