@@ -13,12 +13,14 @@ import { Text } from "@/components/Todo";
 import { isTodo } from "@/lib/todo";
 import HeroStats from "@/components/HeroStats";
 import AvailabilityBar from "@/components/AvailabilityBar";
+import HeroStrip from "@/components/HeroStrip";
 
 export default function Home() {
   return (
     <>
       <AvailabilityBar />
       <Hero />
+      <HeroStrip />
       <section aria-label="Overview" className="bento mt-6">
         <Featured />
         <AreaCard
@@ -78,13 +80,12 @@ function Hero() {
         <HeroStats />
 
         <h1
-          className="font-display font-extrabold leading-[0.88] tracking-[-0.035em] [font-stretch:82%]"
-          style={{ fontSize: "clamp(3rem, 8.4vw, 7rem)" }}
+          className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.035em] [font-stretch:82%]"
+          style={{ fontSize: "clamp(3.2rem, 10vw, 8.5rem)" }}
         >
-          {words.map(([word, cat], i) => (
-            <span key={word} className="rise block" style={{ animationDelay: `${0.08 + i * 0.1}s` }}>
-              {word}
-              <span className={categories[cat].text}>.</span>
+          {site.name.split(" ").map((part, i) => (
+            <span key={part} className="rise block" style={{ animationDelay: `${0.08 + i * 0.1}s` }}>
+              {part}
             </span>
           ))}
         </h1>
