@@ -65,7 +65,7 @@ function Hero() {
   ];
 
   return (
-    <section className="grid gap-10 pb-10 pt-12 sm:pt-16 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-14 lg:pt-20">
+    <section className="grid gap-10 pb-6 pt-8 sm:pt-10 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-0 lg:pt-8">
       <div className="min-w-0 lg:col-span-8">
         <p className="rise mb-6 inline-flex max-w-full items-center gap-2.5 text-sm text-dim">
           <span className="relative flex size-2 shrink-0">
@@ -134,7 +134,7 @@ function Hero() {
 
 function Portrait() {
   return (
-    <div className="relative mx-auto max-w-[280px] sm:max-w-[360px] lg:ml-auto lg:max-w-[420px]">
+    <div className="relative mx-auto max-w-[280px] sm:max-w-[360px] lg:ml-auto lg:max-w-[520px]">
       <Image
         src="/me.png"
         alt="Ivy Atieng"
