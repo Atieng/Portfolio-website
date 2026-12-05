@@ -69,8 +69,8 @@ function Hero() {
       <div className="min-w-0 lg:col-span-8">
         <p className="rise mb-6 inline-flex max-w-full items-center gap-2.5 text-sm text-dim">
           <span className="relative flex size-2 shrink-0">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex size-2 rounded-full bg-mint" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-lavender opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2 rounded-full bg-lavender" />
           </span>
           <span>
             Currently: <Text>{site.hero.currently}</Text>
@@ -100,7 +100,7 @@ function Hero() {
         <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.58s" }}>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-mint px-5 py-3 font-medium text-ink transition-transform hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-2 rounded-full bg-lavender px-5 py-3 font-medium text-ink transition-transform hover:-translate-y-0.5"
           >
             Explore my work
             <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -135,6 +135,7 @@ function Hero() {
 function Portrait() {
   return (
     <div className="relative mx-auto max-w-[280px] sm:max-w-[360px] lg:ml-auto lg:max-w-[520px]">
+      <div className="absolute inset-x-6 bottom-0 top-12 rounded-full bg-lavender/25 blur-3xl" aria-hidden />
       <Image
         src="/me.png"
         alt="Ivy Atieng"
@@ -142,7 +143,7 @@ function Portrait() {
         height={875}
         priority
         sizes="(min-width: 1024px) 420px, 360px"
-        className="h-auto w-full"
+        className="relative h-auto w-full"
       />
     </div>
   );
