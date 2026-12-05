@@ -81,7 +81,7 @@ function Hero() {
 
         <h1
           className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.035em] [font-stretch:82%]"
-          style={{ fontSize: "clamp(3.2rem, 10vw, 8.5rem)" }}
+          style={{ fontSize: "clamp(3rem, min(8vw, 13vh), 7.5rem)" }}
         >
           {site.name.split(" ").map((part, i) => (
             <span key={part} className="rise block" style={{ animationDelay: `${0.08 + i * 0.1}s` }}>
@@ -93,7 +93,7 @@ function Hero() {
         <p className="rise mt-8 max-w-[34ch] text-xl leading-snug sm:text-2xl" style={{ animationDelay: "0.42s" }}>
           {site.hero.lead}
         </p>
-        <p className="rise mt-4 max-w-[58ch] text-dim" style={{ animationDelay: "0.5s" }}>
+        <p className="rise mt-4 max-w-[58ch] text-dim lg:hidden" style={{ animationDelay: "0.5s" }}>
           {site.hero.body}
         </p>
 
@@ -134,7 +134,7 @@ function Hero() {
 
 function Portrait() {
   return (
-    <div className="relative mx-auto max-w-[280px] sm:max-w-[360px] lg:ml-auto lg:max-w-[520px]">
+    <div className="relative mx-auto max-w-[280px] sm:max-w-[360px] lg:ml-auto lg:max-w-[min(520px,62vh)]">
       <div className="absolute inset-x-6 bottom-0 top-12 rounded-full bg-lavender/25 blur-3xl" aria-hidden />
       <Image
         src="/me.png"
