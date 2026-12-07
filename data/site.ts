@@ -17,6 +17,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/ivy-atieng-a5a52b350/",
   otherLinks: [
     { label: "X", href: "https://x.com/vylee_ai" },
+    { label: "Instagram", href: "PASTE_YOUR_INSTAGRAM_LINK_HERE" },
   ] as { label: string; href: string }[],
 
   /** The PDF lives in /public. Set to null to hide resume links. */
