@@ -21,8 +21,9 @@ export const projects: Project[] = [
     role: "Solo entry in the Zindi FIFA World Cup 2026 prediction challenge",
     status: "TODO: Completed / In progress",
     cover: {
-      alt: "TODO: Describe the screenshot, e.g. a chart of predicted goals per team",
-      caption: "Add a chart or notebook screenshot here",
+      src: "/projects/world-cup-2026-goals/cover.jpg",
+      alt: "The World Cup prediction app, with team filters on the left and a chart of predicted against actual goals",
+      caption: "The live Streamlit app",
     },
     tech: ["TODO: Tools you used, e.g. Python, pandas, scikit-learn"],
     links: [
@@ -229,8 +230,9 @@ projects.push({
   role: "UI/UX designer",
   status: "TODO: Completed / In progress",
   cover: {
-    alt: "TODO: Describe the screens",
-    caption: "Add your key Gkash screens",
+    src: "/projects/gkash/cover.jpg",
+    alt: "Gkash app screens showing account creation, PIN setup, login and lessons",
+    caption: "Original designs: onboarding, PIN sign-in and lessons",
   },
   tech: ["TODO: Tools you used, e.g. Figma"],
   links: [{ label: "Figma prototype", href: "" }],
