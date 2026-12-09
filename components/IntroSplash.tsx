@@ -44,16 +44,6 @@ export default function IntroSplash() {
 
   return (
     <div className={"intro" + (phase === "leaving" ? " leaving" : "")} role="presentation">
-      {STEPS.map((s, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={s.img}
-          src={s.img}
-          alt=""
-          className={"intro-img" + (i === step ? " on" : "")}
-          onError={(e) => { e.currentTarget.style.display = "none"; }}
-        />
-      ))}
       <div className="intro-text">
         <p className="intro-note">ivy atieng</p>
         <p className="intro-word" style={{ color: current.color }} key={step}>
