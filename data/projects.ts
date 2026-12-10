@@ -16,56 +16,98 @@ export const projects: Project[] = [
     category: "data",
     featured: true,
     summary:
-      "A machine learning project that predicts goals at the 2026 World Cup, built around feature engineering and careful model evaluation.",
-    year: "TODO: Year",
+      "A leak-free model that forecast every team’s total goals and the stage it would reach at the first 48-team World Cup. The forecasts were made before the tournament and scored against what actually happened.",
+    year: "2026",
     role: "Solo entry in the Zindi FIFA World Cup 2026 prediction challenge",
-    status: "TODO: Completed / In progress",
+    status: "Completed, live app deployed",
     cover: {
       src: "/projects/world-cup-2026-goals/cover.jpg",
       alt: "The World Cup prediction app, with team filters on the left and a chart of predicted against actual goals",
       caption: "The live Streamlit app",
     },
-    tech: ["TODO: Tools you used, e.g. Python, pandas, scikit-learn"],
+    tech: ["Python", "pandas", "scikit-learn", "Streamlit", "joblib"],
     links: [
-      { label: "GitHub repository", href: "" },
-      { label: "Notebook or write-up", href: "" },
+      { label: "GitHub repository", href: "https://github.com/Atieng/World-Cup-2026-Goal-Prediction" },
+      { label: "Live app", href: "https://world-cup-2026-goal-prediction.streamlit.app/" },
+      { label: "Medium write-up", href: "https://medium.com/@atienglivy/i-predicted-the-2026-world-cup-before-it-started-heres-how-it-went-adfcea5c222f" },
     ],
     sections: [
       {
         heading: "Overview",
         body: [
-          "This project uses machine learning to predict goals at the 2026 FIFA World Cup. Most of the work went into engineering useful features from match data and evaluating models honestly before making predictions.",
+          "This model forecast every team’s total goals and the stage it would reach at the first 48-team World Cup, using only World Cup history from 1930 to 2022. I made the forecasts before the tournament and then scored them against the real results.",
+        ],
+        list: [
+          "Goals RMSE of 4.19, against 5.23 for a flat forecast (20% better)",
+          "Goals correlation of 0.72 between predicted and actual totals",
+          "Exact stage right for 58% of teams (28 of 48), and 77% within one round",
+          "Stage macro F1 of 0.536, against 0.286 in cross-validation",
+          "12 of 16 group-stage exits correct",
         ],
       },
       {
         heading: "Why I built it",
-        body: ["I built this as my entry to the Zindi FIFA World Cup 2026 prediction challenge. The challenge asked for forecasts of every team’s goals and the stage it would reach, and I wanted to see how a careful, leak-free model would do when it was scored against the real tournament."],
+        body: [
+          "I built this as my entry to the Zindi FIFA World Cup 2026 prediction challenge. The challenge asked for forecasts of every team’s goals and the stage it would reach, and I wanted to see how a careful, leak-free model would do when it was scored against the real tournament.",
+        ],
       },
       {
         heading: "The data",
         body: [
-          "TODO: Where the data came from, what time range it covers, how many matches or rows, and what cleaning it needed.",
+          "The only data allowed was World Cup history from 1930 to 2022, from the Fjelstul World Cup Database, plus the train and test files from the Zindi challenge. I compiled the real 2026 results from official match reports. There were no Elo ratings, qualifying results or squad data.",
+        ],
+      },
+      {
+        heading: "Fixing data leakage",
+        body: [
+          "The first version validated well for the wrong reason. Its features included matches played, wins and group position from the same tournament it was predicting, and its historical averages included future tournaments. Women’s World Cups were also mixed into the men’s history.",
+          "Every feature is now computed only from tournaments before the one being predicted, and a script (check_features.py) verifies it.",
         ],
       },
       {
         heading: "Features and approach",
-        body: ["TODO: The features you engineered (e.g. recent form, ranking, home advantage) and why they made sense."],
-        list: ["TODO: The models you tried"],
+        body: [
+          "There are nine features, all from earlier tournaments only: previous appearances, a first-appearance flag, goals for and against per match, win rate, goals at the last World Cup, last stage reached, best stage reached, and years since the last appearance.",
+          "Goals are counts, so I used Poisson regression with a log link and L2 regularisation. To get stages, I rank teams by predicted goals and fill the fixed number of places per stage (16, 16, 8, 4, 2, 1, 1), so the forecast always has exactly one champion.",
+        ],
+        list: [
+          "Poisson regression with stage slots (the final model)",
+          "Gradient boosting with stage slots",
+          "Simple baselines",
+        ],
       },
       {
         heading: "Evaluation",
         body: [
-          "TODO: How you tested the model (train/test split, cross-validation, which metric) and the actual results. Only include numbers you measured.",
+          "I tested with leave-one-tournament-out cross-validation on 2010, 2014, 2018 and 2022, against simple baselines. Poisson regression had the lowest goals error (RMSE 3.453), ahead of gradient boosting (3.568) and the best baseline (3.963). Its stage macro F1 was 0.286, against 0.237 and 0.219.",
         ],
-        images: [{ alt: "TODO: Evaluation chart", caption: "Add a model evaluation chart" }],
       },
       {
         heading: "Predictions",
-        body: ["TODO: What the model predicts, shown in a chart or table."],
+        body: [
+          "The model had Argentina as runner-up, France and England as semi-finalists, and three of the four real semi-finalists in its top four.",
+          "It also missed. It picked Brazil as champion, who went out in the round of 16, and ranked Spain, the actual winner, 5th. Predicted goals were too flat, 255 against 308 scored, because the model doesn’t know who goes deep in the tournament.",
+        ],
       },
       {
-        heading: "Limitations and what I learned",
-        body: ["TODO: What the model can't account for, and what you'd do differently next time."],
+        heading: "The interactive app",
+        body: [
+          "A Streamlit app lets you filter the 48 teams by group or stage, compare predicted and actual goals in a chart you can zoom, explore each country’s World Cup history, change a team’s history with sliders and watch the saved model re-forecast it live, and compare two teams head to head.",
+        ],
+      },
+      {
+        heading: "What didn’t work",
+        body: [
+          "A version with match-level attack and defence ratings and host-nation features looked slightly better in a wider cross-validation (1998 to 2022), so I locked it in before checking 2026. On the real tournament it did worse (stage F1 0.28 against 0.54), so I kept the simpler model. With seven validation tournaments of 32 teams, small gains are mostly noise.",
+        ],
+      },
+      {
+        heading: "Limitations and next steps",
+        list: [
+          "Only the Fjelstul database was allowed, so rising teams such as Spain and Norway were invisible to the model.",
+          "Total goals depend on how far a team goes. Simulating the bracket match by match would link the two targets.",
+          "The 48-team format and the round of 32 had never been seen in training.",
+        ],
       },
     ],
   },
