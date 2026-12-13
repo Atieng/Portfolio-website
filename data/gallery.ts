@@ -11,12 +11,17 @@ import type { GalleryItem } from "@/lib/types";
 
 export const gallery: GalleryItem[] = [
   {
-    id: "piece-1",
-    title: "TODO: Title",
-    kind: "Personal concept",
-    medium: "Canva",
-    context: "TODO: One line on the idea behind it.",
-    image: { alt: "TODO: Describe the design" },
+    id: "gkash-app",
+    title: "Gkash app screens",
+    kind: "Client project",
+    medium: "Figma",
+    context: "Onboarding, PIN sign-in and lessons for a financial literacy app for Kenyan users. These are the original designs; the product's interface has since been updated.",
+    image: {
+      src: "/gallery/gkash-screens.jpg",
+      alt: "Gkash app screens showing account creation, PIN setup, login and lessons",
+      width: 734,
+      height: 543,
+    },
   },
   {
     id: "piece-2",

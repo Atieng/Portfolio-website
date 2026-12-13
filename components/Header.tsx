@@ -68,6 +68,12 @@ export default function Header() {
               {e.label}
             </a>
           ))}
+          <Link
+            href="/contact"
+            className="ml-1 rounded-full bg-lavender px-4 py-1.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
+          >
+            Hire me
+          </Link>
         </nav>
 
         <button
@@ -90,7 +96,7 @@ export default function Header() {
                 <Link
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
-                  className="block border-b border-line/60 py-3.5 font-display text-2xl font-semibold aria-[current=page]:text-mint"
+                  className="block border-b border-line/60 py-3.5 font-display text-2xl font-semibold aria-[current=page]:text-lavender"
                 >
                   {n.label}
                 </Link>

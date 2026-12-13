@@ -16,55 +16,67 @@ export const projects: Project[] = [
     category: "data",
     featured: true,
     summary:
-      "A machine learning project that predicts goals at the 2026 World Cup, built around feature engineering and careful model evaluation.",
-    year: "TODO: Year",
+      "A leak-free model that forecast every team’s goals and stage at the 2026 World Cup, then was scored against the real tournament.",
+    year: "2026",
     role: "Solo entry in the Zindi FIFA World Cup 2026 prediction challenge",
-    status: "TODO: Completed / In progress",
+    status: "Completed, live app deployed",
     cover: {
-      alt: "TODO: Describe the screenshot, e.g. a chart of predicted goals per team",
-      caption: "Add a chart or notebook screenshot here",
+      src: "/projects/world-cup-2026-goals/cover.jpg",
+      alt: "The World Cup prediction app, with team filters on the left and a chart of predicted against actual goals",
+      caption: "The live Streamlit app",
     },
-    tech: ["TODO: Tools you used, e.g. Python, pandas, scikit-learn"],
+    tech: ["Python", "pandas", "scikit-learn", "Streamlit", "joblib"],
     links: [
-      { label: "GitHub repository", href: "" },
-      { label: "Notebook or write-up", href: "" },
+      { label: "GitHub repository", href: "https://github.com/Atieng/World-Cup-2026-Goal-Prediction" },
+      { label: "Live app", href: "https://world-cup-2026-goal-prediction.streamlit.app/" },
+      { label: "Medium write-up", href: "https://medium.com/@atienglivy/i-predicted-the-2026-world-cup-before-it-started-heres-how-it-went-adfcea5c222f" },
     ],
     sections: [
       {
         heading: "Overview",
         body: [
-          "This project uses machine learning to predict goals at the 2026 FIFA World Cup. Most of the work went into engineering useful features from match data and evaluating models honestly before making predictions.",
+          "I forecast every team’s total goals and the stage it would reach at the first 48-team World Cup, using only World Cup history from 1930 to 2022. The forecasts were made before the tournament, then scored against the real results.",
+        ],
+        list: [
+          "Goals RMSE 4.19, against 5.23 for a flat forecast",
+          "Exact stage right for 58% of teams (28 of 48)",
+          "12 of 16 group-stage exits correct",
+          "Goals correlation of 0.72 with the real totals",
         ],
       },
       {
         heading: "Why I built it",
-        body: ["I built this as my entry to the Zindi FIFA World Cup 2026 prediction challenge. The challenge asked for forecasts of every team’s goals and the stage it would reach, and I wanted to see how a careful, leak-free model would do when it was scored against the real tournament."],
-      },
-      {
-        heading: "The data",
         body: [
-          "TODO: Where the data came from, what time range it covers, how many matches or rows, and what cleaning it needed.",
+          "This was my solo entry in the Zindi FIFA World Cup 2026 prediction challenge. I wanted to see how a careful, leak-free model would do when scored against the real tournament.",
         ],
       },
       {
-        heading: "Features and approach",
-        body: ["TODO: The features you engineered (e.g. recent form, ranking, home advantage) and why they made sense."],
-        list: ["TODO: The models you tried"],
-      },
-      {
-        heading: "Evaluation",
+        heading: "How it works",
         body: [
-          "TODO: How you tested the model (train/test split, cross-validation, which metric) and the actual results. Only include numbers you measured.",
+          "Nine features describe each team’s past World Cups, such as goals per match, win rate and last stage reached. Goals are counts, so I used Poisson regression, then ranked teams by predicted goals to fill the places in each stage.",
+          "I tested by leaving one tournament out at a time (2010, 2014, 2018, 2022). Poisson regression beat gradient boosting and the baselines on goals error (RMSE 3.453 against 3.568 and 3.963). A Streamlit app lets you filter teams, explore their history and re-forecast with sliders.",
         ],
-        images: [{ alt: "TODO: Evaluation chart", caption: "Add a model evaluation chart" }],
       },
       {
-        heading: "Predictions",
-        body: ["TODO: What the model predicts, shown in a chart or table."],
+        heading: "Fixing data leakage",
+        body: [
+          "My first version validated well for the wrong reason: it used results from the tournament it was predicting, and its averages included future tournaments. I rebuilt every feature to use only earlier tournaments, and a script (check_features.py) now checks this.",
+        ],
       },
       {
-        heading: "Limitations and what I learned",
-        body: ["TODO: What the model can't account for, and what you'd do differently next time."],
+        heading: "What worked and what didn’t",
+        body: [
+          "It had Argentina as runner-up, France and England as semi-finalists, and three of the real top four. It picked Brazil as champion (out in the round of 16) and ranked Spain, the winner, 5th. Predicted goals were too flat: 255 against 308 scored.",
+          "A fancier version with attack and defence ratings looked better in cross-validation but did worse on the real tournament, so I kept the simpler model.",
+        ],
+      },
+      {
+        heading: "Limitations and next steps",
+        list: [
+          "Only the Fjelstul database was allowed, so rising teams such as Spain and Norway were invisible.",
+          "Simulating the bracket match by match would link goals to how far a team goes.",
+          "The 48-team format had never been seen in training.",
+        ],
       },
     ],
   },
@@ -229,8 +241,9 @@ projects.push({
   role: "UI/UX designer",
   status: "TODO: Completed / In progress",
   cover: {
-    alt: "TODO: Describe the screens",
-    caption: "Add your key Gkash screens",
+    src: "/projects/gkash/cover.jpg",
+    alt: "Gkash app screens showing account creation, PIN setup, login and lessons",
+    caption: "Original designs: onboarding, PIN sign-in and lessons",
   },
   tech: ["TODO: Tools you used, e.g. Figma"],
   links: [{ label: "Figma prototype", href: "" }],
